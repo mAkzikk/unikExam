@@ -1,0 +1,201 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="unikDbModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="categories">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="code" Type="Int32" Nullable="false" />
+    <Property Name="salary" Type="Int32" />
+  </EntityType>
+  <EntityType Name="cycles">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="code" Type="Int32" Nullable="false" />
+  </EntityType>
+  <EntityType Name="loadings">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="subject_id" Type="Int32" />
+    <Property Name="teacher_id" Type="Int32" />
+    <Property Name="load_code" Type="Int32" />
+    <NavigationProperty Name="subjects" Relationship="Self.FK_loadings_subjects" FromRole="loadings" ToRole="subjects" />
+    <NavigationProperty Name="teachers" Relationship="Self.FK_loadings_teachers" FromRole="loadings" ToRole="teachers" />
+  </EntityType>
+  <EntityType Name="subjects">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="title" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+    <Property Name="cycle_code" Type="Int32" />
+    <Property Name="hours" Type="Int32" />
+    <NavigationProperty Name="loadings" Relationship="Self.FK_loadings_subjects" FromRole="subjects" ToRole="loadings" />
+    <NavigationProperty Name="teaching" Relationship="Self.FK_teaching_subjects" FromRole="subjects" ToRole="teaching" />
+  </EntityType>
+  <EntityType Name="sysdiagrams">
+    <Key>
+      <PropertyRef Name="diagram_id" />
+    </Key>
+    <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="principal_id" Type="Int32" Nullable="false" />
+    <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="version" Type="Int32" />
+    <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+  </EntityType>
+  <EntityType Name="teachers">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="surname" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="patronymic" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="street" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+    <Property Name="house" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="apt" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="category_code" Type="Int32" />
+    <NavigationProperty Name="loadings" Relationship="Self.FK_loadings_teachers" FromRole="teachers" ToRole="loadings" />
+    <NavigationProperty Name="teaching" Relationship="Self.FK_teaching_teachers" FromRole="teachers" ToRole="teaching" />
+  </EntityType>
+  <EntityType Name="teaching">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="teacher_id" Type="Int32" />
+    <Property Name="subject_id" Type="Int32" />
+    <NavigationProperty Name="subjects" Relationship="Self.FK_teaching_subjects" FromRole="teaching" ToRole="subjects" />
+    <NavigationProperty Name="teachers" Relationship="Self.FK_teaching_teachers" FromRole="teaching" ToRole="teachers" />
+  </EntityType>
+  <EntityType Name="users">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="username" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="password" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="role" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+  </EntityType>
+  <Association Name="FK_loadings_subjects">
+    <End Role="subjects" Type="Self.subjects" Multiplicity="0..1" />
+    <End Role="loadings" Type="Self.loadings" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="subjects">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="loadings">
+        <PropertyRef Name="subject_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_loadings_teachers">
+    <End Role="teachers" Type="Self.teachers" Multiplicity="0..1" />
+    <End Role="loadings" Type="Self.loadings" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="teachers">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="loadings">
+        <PropertyRef Name="teacher_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_teaching_subjects">
+    <End Role="subjects" Type="Self.subjects" Multiplicity="0..1" />
+    <End Role="teaching" Type="Self.teaching" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="subjects">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="teaching">
+        <PropertyRef Name="subject_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_teaching_teachers">
+    <End Role="teachers" Type="Self.teachers" Multiplicity="0..1" />
+    <End Role="teaching" Type="Self.teaching" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="teachers">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="teaching">
+        <PropertyRef Name="teacher_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="unikDbEntities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="categories" EntityType="Self.categories" />
+    <EntitySet Name="cycles" EntityType="Self.cycles" />
+    <EntitySet Name="loadings" EntityType="Self.loadings" />
+    <EntitySet Name="subjects" EntityType="Self.subjects" />
+    <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" />
+    <EntitySet Name="teachers" EntityType="Self.teachers" />
+    <EntitySet Name="teaching" EntityType="Self.teaching" />
+    <EntitySet Name="users" EntityType="Self.users" />
+    <AssociationSet Name="FK_loadings_subjects" Association="Self.FK_loadings_subjects">
+      <End Role="subjects" EntitySet="subjects" />
+      <End Role="loadings" EntitySet="loadings" />
+    </AssociationSet>
+    <AssociationSet Name="FK_loadings_teachers" Association="Self.FK_loadings_teachers">
+      <End Role="teachers" EntitySet="teachers" />
+      <End Role="loadings" EntitySet="loadings" />
+    </AssociationSet>
+    <AssociationSet Name="FK_teaching_subjects" Association="Self.FK_teaching_subjects">
+      <End Role="subjects" EntitySet="subjects" />
+      <End Role="teaching" EntitySet="teaching" />
+    </AssociationSet>
+    <AssociationSet Name="FK_teaching_teachers" Association="Self.FK_teaching_teachers">
+      <End Role="teachers" EntitySet="teachers" />
+      <End Role="teaching" EntitySet="teaching" />
+    </AssociationSet>
+    <FunctionImport Name="sp_alterdiagram">
+      <Parameter Name="diagramname" Mode="In" Type="String" />
+      <Parameter Name="owner_id" Mode="In" Type="Int32" />
+      <Parameter Name="version" Mode="In" Type="Int32" />
+      <Parameter Name="definition" Mode="In" Type="Binary" />
+    </FunctionImport>
+    <FunctionImport Name="sp_creatediagram">
+      <Parameter Name="diagramname" Mode="In" Type="String" />
+      <Parameter Name="owner_id" Mode="In" Type="Int32" />
+      <Parameter Name="version" Mode="In" Type="Int32" />
+      <Parameter Name="definition" Mode="In" Type="Binary" />
+    </FunctionImport>
+    <FunctionImport Name="sp_dropdiagram">
+      <Parameter Name="diagramname" Mode="In" Type="String" />
+      <Parameter Name="owner_id" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <FunctionImport Name="sp_helpdiagramdefinition" ReturnType="Collection(unikDbModel.sp_helpdiagramdefinition_Result)">
+      <Parameter Name="diagramname" Mode="In" Type="String" />
+      <Parameter Name="owner_id" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <FunctionImport Name="sp_helpdiagrams" ReturnType="Collection(unikDbModel.sp_helpdiagrams_Result)">
+      <Parameter Name="diagramname" Mode="In" Type="String" />
+      <Parameter Name="owner_id" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <FunctionImport Name="sp_renamediagram">
+      <Parameter Name="diagramname" Mode="In" Type="String" />
+      <Parameter Name="owner_id" Mode="In" Type="Int32" />
+      <Parameter Name="new_diagramname" Mode="In" Type="String" />
+    </FunctionImport>
+    <FunctionImport Name="sp_upgraddiagrams" />
+  </EntityContainer>
+  <ComplexType Name="sp_helpdiagramdefinition_Result">
+    <Property Type="Int32" Name="version" Nullable="true" />
+    <Property Type="Binary" Name="definition" Nullable="true" />
+  </ComplexType>
+  <ComplexType Name="sp_helpdiagrams_Result">
+    <Property Type="String" Name="Database" Nullable="true" MaxLength="128" />
+    <Property Type="String" Name="Name" Nullable="false" MaxLength="128" />
+    <Property Type="Int32" Name="ID" Nullable="false" />
+    <Property Type="String" Name="Owner" Nullable="true" MaxLength="128" />
+    <Property Type="Int32" Name="OwnerID" Nullable="false" />
+  </ComplexType>
+</Schema>

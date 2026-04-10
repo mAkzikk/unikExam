@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37027.9 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "unik", "unik\unik.csproj", "{31417FC6-4B6D-4480-BF89-9AAB2BF8FE43}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{31417FC6-4B6D-4480-BF89-9AAB2BF8FE43}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{31417FC6-4B6D-4480-BF89-9AAB2BF8FE43}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{31417FC6-4B6D-4480-BF89-9AAB2BF8FE43}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{31417FC6-4B6D-4480-BF89-9AAB2BF8FE43}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {D5EF7417-19B4-492E-8AD0-29627E41065A}
+	EndGlobalSection
+EndGlobal
